@@ -1,0 +1,51 @@
+<div class="bg-dark text-white border-end" id="sidebar-wrapper">
+  <div class="sidebar-heading border-bottom bg-dark">
+    <a href="/admin/dashboard" class="text-white text-decoration-none">
+      Admin Panel
+    </a>
+  </div>
+  <div class="list-group list-group-flush">
+    <a
+      href="/admin/dashboard"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath === '/admin/dashboard' ? 'active' : '' %>"
+    >
+      <i class="bi bi-speedometer2 me-2"></i> Dashboard
+    </a>
+    <a
+      href="/admin/orders"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/orders') ? 'active' : '' %>"
+    >
+      <i class="bi bi-cart3 me-2"></i> Orders
+    </a>
+    <a
+      href="/admin/products"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/products') ? 'active' : '' %>"
+    >
+      <i class="bi bi-box-seam me-2"></i> Products
+    </a>
+    <a
+      href="/admin/categories"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/categories') ? 'active' : '' %>"
+    >
+      <i class="bi bi-tags me-2"></i> Categories
+    </a>
+    <a
+      href="/admin/customers"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/customers') ? 'active' : '' %>"
+    >
+      <i class="bi bi-people me-2"></i> Customers
+    </a>
+    <a
+      href="/admin/reviews"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/reviews') ? 'active' : '' %>"
+    >
+      <i class="bi bi-star me-2"></i> Reviews
+    </a>
+    <a
+      href="/admin/coupons"
+      class="list-group-item list-group-item-action bg-dark text-white <%= currentPath.startsWith('/admin/coupons') ? 'active' : '' %>"
+    >
+      <i class="bi bi-ticket-perforated me-2"></i> Coupons
+    </a>
+  </div>
+</div>

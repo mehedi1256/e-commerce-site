@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - <%= appName %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/customer.css">
+</head>
+<body>
+    <%- include('../../partials/header') %>
+    
+    <main class="container my-5">
+        <div class="mb-4">
+            <a href="/account/orders" class="btn btn-outline-secondary">&larr; Back to Orders</a>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Order #<%= order.order_number %></h5>
+                        <span class="badge bg-<%= order.order_status === 'delivered' ? 'success' : (order.order_status === 'cancelled' ? 'danger' : 'warning') %>">
+                            <%= order.order_status.charAt(0).toUpperCase() + order.order_status.slice(1) %>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4 text-muted small">
+                            Placed on <%= new Date(order.created_at).toLocaleString() %>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table border-bottom">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th class="text-end">Price</th>
+                                        <th class="text-center">Qty</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% order.items.forEach(item => { %>
+                                        <tr>
+                                            <td>
+                                                <div><%= item.product_name %></div>
+                                                <small class="text-muted"><%= item.sku %></small>
+                                            </td>
+                                            <td class="text-end">$<%= item.unit_price %></td>
+                                            <td class="text-center"><%= item.quantity %></td>
+                                            <td class="text-end">$<%= (item.unit_price * item.quantity).toFixed(2) %></td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" class="text-end">Subtotal</td>
+                                        <td class="text-end">$<%= order.subtotal_amount %></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-end">Shipping</td>
+                                        <td class="text-end">$<%= order.shipping_amount %></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-end">Tax</td>
+                                        <td class="text-end">$<%= order.tax_amount %></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-end fw-bold">Total</td>
+                                        <td class="text-end fw-bold">$<%= order.total_amount %></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Shipping Address</h5>
+                    </div>
+                    <div class="card-body">
+                        <% if (order.shippingAddress) { %>
+                            <strong><%= order.shippingAddress.first_name %> <%= order.shippingAddress.last_name %></strong><br>
+                            <%= order.shippingAddress.address_line1 %><br>
+                            <% if (order.shippingAddress.address_line2) { %><%= order.shippingAddress.address_line2 %><br><% } %>
+                            <%= order.shippingAddress.city %>, <%= order.shippingAddress.state %> <%= order.shippingAddress.postal_code %><br>
+                            <%= order.shippingAddress.country %><br>
+                            <small class="text-muted"><%= order.shippingAddress.phone %></small>
+                        <% } else { %>
+                            <span class="text-muted">Address not available</span>
+                        <% } %>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Payment Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1">Method: <%= order.payment_method === 'cod' ? 'Cash on Delivery' : 'Credit Card' %></p>
+                        <p class="mb-0">
+                            Status: 
+                            <span class="badge bg-<%= order.payment_status === 'paid' ? 'success' : (order.payment_status === 'refunded' ? 'info' : 'secondary') %>">
+                                <%= order.payment_status.charAt(0).toUpperCase() + order.payment_status.slice(1) %>
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../../partials/footer') %>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/customer.js"></script>
+</body>
+</html>
